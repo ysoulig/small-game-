@@ -23,6 +23,8 @@
       --brown-light: #7c5848;
       --star-gold: #f5b700;
       --star-glow: rgba(245, 183, 0, 0.55);
+      --alert-bg: #ffd6dc;
+      --alert-wash: #ffe8ec;
     }
 
     * {
@@ -155,7 +157,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .top-actions {
@@ -169,12 +171,65 @@
       font-size: 0.85rem;
     }
 
+    /* Customer Mood + Craving Bar */
+    .mood-banner {
+      background: var(--maroon-wash);
+      border: 2.5px solid var(--brown);
+      border-radius: 18px;
+      padding: 11px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 0 var(--brown);
+      display: none;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mood-banner.show {
+      display: block;
+    }
+
+    .mood-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mood-craving {
+      background: var(--cream);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      color: var(--brown);
+    }
+
+    .mood-track {
+      width: 100%;
+      height: 11px;
+      background: var(--cream);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mood-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--maroon);
+      transition: width 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Barista Order Ticket Banner */
     .ticket-banner {
       background: var(--mint);
       border: 2.5px solid var(--brown);
       border-radius: 18px;
       padding: 12px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 4px 0 var(--brown);
       display: none;
       align-items: center;
@@ -206,7 +261,7 @@
 
     .shop-grid {
       display: grid;
-      grid-template-columns: 170px 1fr 265px;
+      grid-template-columns: 165px 1fr 270px;
       gap: 14px;
       align-items: start;
     }
@@ -239,6 +294,46 @@
     .tab-btn.active {
       background: var(--maroon);
       color: #fffaf3;
+    }
+
+    /* Small Bubble Toggles above Menu */
+    .bubble-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .bubble-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--brown-light);
+      margin-right: 2px;
+    }
+
+    .bubble-pill {
+      background: var(--tan);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+    }
+
+    .bubble-pill:hover {
+      transform: translateY(-2px);
+      background: var(--latte);
+    }
+
+    .bubble-pill.active {
+      background: var(--maroon);
+      color: #fffaf3;
+      box-shadow: 0 2px 0 var(--brown);
     }
 
     .menu-grid {
@@ -297,11 +392,20 @@
       box-shadow: 0 5px 0 var(--brown);
     }
 
+    .budget-pill {
+      background: var(--cream);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
     .tray-list {
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 250px;
+      max-height: 240px;
       overflow-y: auto;
       margin: 10px 0 12px;
       padding-right: 3px;
@@ -335,6 +439,17 @@
       object-fit: contain;
       image-rendering: pixelated;
       flex-shrink: 0;
+    }
+
+    .tray-tag {
+      display: inline-block;
+      background: var(--maroon-wash);
+      border: 1.5px solid var(--brown);
+      border-radius: 999px;
+      padding: 0 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-top: 2px;
     }
 
     .qty-btn {
@@ -386,6 +501,22 @@
       overflow-y: auto;
       box-shadow: 0 6px 0 var(--brown);
       animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Pastel Red Broke / Dine-and-Dash Receipt */
+    .modal-card.broke-receipt {
+      background: var(--alert-bg);
+    }
+
+    .broke-note {
+      background: var(--alert-wash);
+      border: 2px solid var(--brown);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
     }
 
     /* Interactive Star Rating Glow & Hover */
@@ -500,7 +631,7 @@
         <div class="role-tile" onclick="startMode('customer')">
           <div style="font-size: 1.5rem; margin-bottom: 4px;">🛍️</div>
           <div style="font-weight: 700;">Customer</div>
-          <div style="font-size: 0.78rem; color: var(--brown-light);">pick treats &amp; leave a note</div>
+          <div style="font-size: 0.78rem; color: var(--brown-light);">25.0C budget · 4 mood stages</div>
         </div>
         <div class="role-tile" onclick="startMode('barista')">
           <div style="font-size: 1.5rem; margin-bottom: 4px;">☕</div>
@@ -530,6 +661,18 @@
       </div>
     </div>
 
+    <!-- Customer 4-Stage Mood Bar -->
+    <div class="mood-banner" id="mood-banner">
+      <div class="mood-top">
+        <span id="mood-stage-label">Mood 1/4 · Sleepy (0%)</span>
+        <span class="mood-craving" id="mood-craving-text">hmm i'm kinda craving something toasty...</span>
+      </div>
+      <div class="mood-track">
+        <div class="mood-fill" id="mood-fill"></div>
+      </div>
+    </div>
+
+    <!-- Barista Order Pop-Up Ticket -->
     <div class="ticket-banner" id="ticket-banner">
       <div>
         <div style="font-weight: 700; font-size: 0.95rem;" id="ticket-from">Order #1</div>
@@ -541,6 +684,7 @@
     </div>
 
     <div class="shop-grid">
+      <!-- Left Category Tabs -->
       <aside class="card-box">
         <div class="nav-stack">
           <button class="tab-btn active" data-cat="pastries">Pastries</button>
@@ -549,12 +693,24 @@
         </div>
       </aside>
 
+      <!-- Center Bubble Toggles + Image Menu -->
       <main class="card-box">
+        <div class="bubble-row" id="bubble-row">
+          <span class="bubble-label">prep:</span>
+          <button type="button" class="bubble-pill active" data-tag="" onclick="pickBubble(this)">standard</button>
+          <button type="button" class="bubble-pill" data-tag="warmed up" onclick="pickBubble(this)">warmed up</button>
+          <button type="button" class="bubble-pill" data-tag="extra sweet" onclick="pickBubble(this)">extra sweet</button>
+          <button type="button" class="bubble-pill" data-tag="extra cozy" onclick="pickBubble(this)">extra cozy</button>
+        </div>
         <div class="menu-grid" id="menu-grid"></div>
       </main>
 
+      <!-- Right Tray -->
       <aside class="tray-card">
-        <div style="font-weight: 700; font-size: 1rem;">Your Tray</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span style="font-weight: 700; font-size: 1rem;">Your Tray</span>
+          <span class="budget-pill pixel" id="budget-pill" style="display:none;">left: 25.0C</span>
+        </div>
         <div class="tray-list" id="tray-list">
           <div class="tray-empty">Empty tray~</div>
         </div>
@@ -576,6 +732,27 @@
       <p style="font-size: 0.85rem; color: var(--brown-light); margin-top: 4px;">packing your treats into the tray~</p>
       <div class="progress-track">
         <div class="progress-fill" id="prep-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BROKE / DINE-AND-DASH LIGHT RED RECEIPT MODAL -->
+  <div class="modal-bg" id="broke-modal">
+    <div class="modal-card broke-receipt">
+      <div style="text-align: center; border-bottom: 2px dashed var(--brown); padding-bottom: 10px; margin-bottom: 12px;">
+        <div class="pixel" style="font-size: 1rem;">UNPAID TAB ALERT</div>
+        <div style="font-size: 0.78rem; color: var(--brown-light);">budget limit: 25.0C</div>
+      </div>
+
+      <div id="broke-items" style="font-size: 0.88rem; margin-bottom: 10px;"></div>
+
+      <div class="broke-note" id="broke-note">
+        uh oh, coins ran out!! put the tray down before security spots you running with pastries!!
+      </div>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-sec small-btn" style="flex: 1;" onclick="downloadBrokeReceipt()">Download .txt</button>
+        <button class="btn small-btn" style="flex: 1;" onclick="resetAfterBroke()">Reset Tray</button>
       </div>
     </div>
   </div>
@@ -625,6 +802,8 @@
   </div>
 
   <script>
+    const BUDGET_LIMIT = 25.0;
+
     const ITEMS = [
       // Pastries
       { id: 'croissant', name: 'Croissant', cat: 'pastries', price: 3.8, img: 'image/Untitled167_20261129100323.png' },
@@ -659,11 +838,14 @@
 
     let mode = 'customer';
     let cat = 'pastries';
-    let tray = {};
+    let activeBubble = '';
+    // tray entries: { id, tag }
+    let tray = [];
     let stars = 5;
     let shiftIndex = 0;
     let completedOrders = [];
     let pendingReceiptText = '';
+    let pendingBrokeText = '';
 
     function loadClipboard() {
       try {
@@ -688,7 +870,7 @@
 
     function startMode(selected) {
       mode = selected;
-      tray = {};
+      tray = [];
       shiftIndex = 0;
       completedOrders = [];
 
@@ -696,18 +878,31 @@
       document.getElementById('action-btn').textContent = mode === 'customer' ? 'Order Now' : 'Serve Order';
       document.getElementById('bottom-credit').textContent = mode === 'customer' ? 'crafted by zxo' : 'made by zxo';
 
-      const banner = document.getElementById('ticket-banner');
-      if (mode === 'barista') {
-        banner.classList.add('show');
-        renderTicket();
+      const moodBanner = document.getElementById('mood-banner');
+      const ticketBanner = document.getElementById('ticket-banner');
+      const budgetPill = document.getElementById('budget-pill');
+
+      if (mode === 'customer') {
+        moodBanner.classList.add('show');
+        ticketBanner.classList.remove('show');
+        budgetPill.style.display = 'inline-block';
+        document.getElementById('shift-status').textContent = 'budget: 25.0C';
       } else {
-        banner.classList.remove('show');
-        document.getElementById('shift-status').textContent = '';
+        moodBanner.classList.remove('show');
+        ticketBanner.classList.add('show');
+        budgetPill.style.display = 'none';
+        renderTicket();
       }
 
       renderMenu();
       renderTray();
       showScreen('shop-screen');
+    }
+
+    function pickBubble(btn) {
+      document.querySelectorAll('.bubble-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      activeBubble = btn.dataset.tag || '';
     }
 
     function renderTicket() {
@@ -742,57 +937,134 @@
       `).join('');
     }
 
+    function getTrayTotal() {
+      return tray.reduce((sum, entry) => {
+        const item = ITEMS.find(i => i.id === entry.id);
+        return sum + (item ? item.price : 0);
+      }, 0);
+    }
+
     function addTray(id) {
-      tray[id] = (tray[id] || 0) + 1;
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+
+      if (mode === 'customer' && getTrayTotal() + item.price > BUDGET_LIMIT + 0.0001) {
+        openBrokeReceipt(item.name);
+        return;
+      }
+
+      tray.push({ id, tag: activeBubble });
       renderTray();
     }
 
-    function changeQty(id, delta) {
-      tray[id] = (tray[id] || 0) + delta;
-      if (tray[id] <= 0) delete tray[id];
+    function removeTrayIndex(idx) {
+      tray.splice(idx, 1);
       renderTray();
+    }
+
+    function updateMoodBar() {
+      if (mode !== 'customer') return;
+      const count = Math.min(tray.length, 4);
+      const pct = count * 25;
+      document.getElementById('mood-fill').style.width = `${pct}%`;
+
+      const stages = [
+        { label: 'Mood 1/4 · Sleepy (0%)', craving: "hmm i'm kinda craving something toasty..." },
+        { label: 'Mood 2/4 · Perking Up (25%)', craving: 'ooh something cozy to sip sounds nice~' },
+        { label: 'Mood 3/4 · Cozy (50%)', craving: 'maybe a sweet dessert to top it off?' },
+        { label: 'Mood 4/4 · Warm & Happy (75%)', craving: 'one more treat or ready to check out!' },
+        { label: 'Mood MAX · Super Cozy (100%)', craving: 'mood bar full! hit Order Now for your receipt~' }
+      ];
+      const st = stages[count];
+      document.getElementById('mood-stage-label').textContent = st.label;
+      document.getElementById('mood-craving-text').textContent = st.craving;
     }
 
     function renderTray() {
       const box = document.getElementById('tray-list');
-      const keys = Object.keys(tray);
+      const total = getTrayTotal();
 
-      if (!keys.length) {
+      if (mode === 'customer') {
+        const left = Math.max(0, BUDGET_LIMIT - total);
+        document.getElementById('budget-pill').textContent = `left: ${left.toFixed(1)}C`;
+      }
+
+      if (!tray.length) {
         box.innerHTML = `<div class="tray-empty">Empty tray~</div>`;
         document.getElementById('tray-total').textContent = '0.0';
+        updateMoodBar();
         return;
       }
 
-      let total = 0;
-      box.innerHTML = keys.map(id => {
-        const item = ITEMS.find(i => i.id === id);
-        const qty = tray[id];
-        const sub = item.price * qty;
-        total += sub;
-
+      box.innerHTML = tray.map((entry, idx) => {
+        const item = ITEMS.find(i => i.id === entry.id);
         return `
           <div class="tray-row">
             <div style="display:flex; align-items:center; gap:7px; min-width:0;">
               <img class="tray-mini-img" src="${item.img}" alt="${item.name}">
               <div style="min-width:0;">
                 <div style="font-size:0.84rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.name}</div>
-                <div class="pixel" style="font-size:0.72rem; color:var(--brown-light);">x${qty} · ${sub.toFixed(1)}C</div>
+                <div class="pixel" style="font-size:0.72rem; color:var(--brown-light);">${item.price.toFixed(1)}C</div>
+                ${entry.tag ? `<span class="tray-tag">${escapeHtml(entry.tag)}</span>` : ''}
               </div>
             </div>
-            <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
-              <button class="qty-btn" onclick="changeQty('${id}', -1)">-</button>
-              <button class="qty-btn" onclick="changeQty('${id}', 1)">+</button>
-            </div>
+            <button class="qty-btn" onclick="removeTrayIndex(${idx})">×</button>
           </div>
         `;
       }).join('');
 
       document.getElementById('tray-total').textContent = total.toFixed(1);
+      updateMoodBar();
+    }
+
+    function openBrokeReceipt(attemptedItemName) {
+      const stamp = new Date().toLocaleString();
+      const lines = tray.map(e => ITEMS.find(i => i.id === e.id).name);
+      const listDisplay = lines.length ? lines.join(', ') : 'nothing yet';
+
+      document.getElementById('broke-items').innerHTML = `
+        <div><strong>Tried to grab:</strong> ${escapeHtml(attemptedItemName)}</div>
+        <div><strong>On tray:</strong> ${escapeHtml(listDisplay)}</div>
+      `;
+      document.getElementById('broke-note').textContent =
+        "caught red-handed!! out of coins—don't try to dash out the door with an unpaid tray!!";
+
+      pendingBrokeText = [
+        '=== COZY CAFE UNPAID TAB ===',
+        stamp,
+        `Tried to grab: ${attemptedItemName}`,
+        `Tray items: ${listDisplay}`,
+        "Note: caught red-handed!! out of coins—don't dash with an unpaid tray!!",
+        'crafted by zxo'
+      ].join('\n');
+
+      document.getElementById('broke-modal').classList.add('open');
+    }
+
+    function downloadBrokeReceipt() {
+      if (!pendingBrokeText) return;
+      const blob = new Blob([pendingBrokeText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cozy-cafe-unpaid-tab.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAfterBroke() {
+      document.getElementById('broke-modal').classList.remove('open');
+      tray = [];
+      renderTray();
     }
 
     function handleMainAction() {
       if (mode === 'customer') {
-        if (!Object.keys(tray).length) return;
+        if (!tray.length) return;
+        if (getTrayTotal() > BUDGET_LIMIT + 0.0001) {
+          openBrokeReceipt('checkout total');
+          return;
+        }
         runCustomerPrep();
       } else {
         serveBaristaOrder();
@@ -822,11 +1094,11 @@
     function getCustomerNote() {
       let food = 0;
       let drinks = 0;
-      for (const [id, qty] of Object.entries(tray)) {
-        const item = ITEMS.find(i => i.id === id);
+      for (const entry of tray) {
+        const item = ITEMS.find(i => i.id === entry.id);
         if (!item) continue;
-        if (item.cat === 'drinks') drinks += qty;
-        else food += qty;
+        if (item.cat === 'drinks') drinks += 1;
+        else food += 1;
       }
       if (drinks >= 3 && drinks > food) return "thirsty today??";
       if (food >= 3 && food >= drinks) return "hungry aren't you??";
@@ -838,15 +1110,15 @@
       const rows = [];
       const txtLines = [];
 
-      for (const [id, qty] of Object.entries(tray)) {
-        const item = ITEMS.find(i => i.id === id);
-        const sub = item.price * qty;
-        total += sub;
+      for (const entry of tray) {
+        const item = ITEMS.find(i => i.id === entry.id);
+        total += item.price;
+        const tagLabel = entry.tag ? ` [${entry.tag}]` : '';
         rows.push(`<div style="display:flex; justify-content:space-between; margin-bottom:5px;">
-          <span>${item.name} x${qty}</span>
-          <span class="pixel">${sub.toFixed(2)}C</span>
+          <span>${item.name}${escapeHtml(tagLabel)}</span>
+          <span class="pixel">${item.price.toFixed(2)}C</span>
         </div>`);
-        txtLines.push(`${item.name} x${qty} - ${sub.toFixed(2)}C`);
+        txtLines.push(`${item.name}${tagLabel} - ${item.price.toFixed(2)}C`);
       }
 
       const note = getCustomerNote();
@@ -878,9 +1150,14 @@
 
     function serveBaristaOrder() {
       const target = BARISTA_SHIFT_ORDERS[shiftIndex];
+      const counts = {};
+      for (const entry of tray) {
+        counts[entry.id] = (counts[entry.id] || 0) + 1;
+      }
+
       const matches =
-        target.items.every(req => tray[req.id] === req.qty) &&
-        Object.keys(tray).length === target.items.length;
+        target.items.every(req => counts[req.id] === req.qty) &&
+        Object.keys(counts).length === target.items.length;
 
       if (!matches) {
         document.getElementById('ticket-hint').textContent = 'check item counts in tray!';
@@ -893,7 +1170,7 @@
         items: target.items.map(req => `${ITEMS.find(i => i.id === req.id).name} x${req.qty}`).join(', ')
       });
 
-      tray = {};
+      tray = [];
       renderTray();
       shiftIndex++;
 
@@ -911,7 +1188,7 @@
       document.getElementById('receipt-body').innerHTML = completedOrders.map(o =>
         `<div style="margin-bottom:6px;"><strong>#${o.num} (${o.from}):</strong> ${o.items}</div>`
       ).join('');
-      document.getElementById('receipt-note').textContent = `4 of 4 orders served cleanly!`;
+      document.getElementById('receipt-note').textContent = '4 of 4 orders served cleanly!';
       document.getElementById('entry-name').placeholder = 'your barista name...';
       document.getElementById('entry-text').placeholder = 'write a shift note on the work clipboard...';
       setStars(5);
@@ -961,7 +1238,7 @@
       document.getElementById('receipt-modal').classList.remove('open');
 
       if (mode === 'customer') {
-        tray = {};
+        tray = [];
         renderTray();
       } else {
         shiftIndex = 0;
