@@ -503,7 +503,6 @@
       animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Pastel Red Broke / Dine-and-Dash Receipt */
     .modal-card.broke-receipt {
       background: var(--alert-bg);
     }
@@ -519,7 +518,6 @@
       margin-bottom: 14px;
     }
 
-    /* Interactive Star Rating Glow & Hover */
     .star-pick {
       display: flex;
       align-items: center;
@@ -747,7 +745,7 @@
       <div id="broke-items" style="font-size: 0.88rem; margin-bottom: 10px;"></div>
 
       <div class="broke-note" id="broke-note">
-        uh oh, coins ran out!! put the tray down before security spots you running with pastries!!
+        caught red-handed!! out of coins—don't try to dash out the door with an unpaid tray!!
       </div>
 
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -836,11 +834,22 @@
       { name: 'zxo', stars: 5, text: 'stock is fresh, keep the tray moving~' }
     ];
 
+    // Mood stages 0..4 (0%, 25%, 50%, 75%, 100%)
+    // Stage 0 wants 'pastries', Stage 1 wants 'drinks', Stage 2 wants 'desserts', Stage 3 wants 'any'
+    const MOOD_STAGES = [
+      { label: 'Mood 1/4 · Sleepy (0%)', craving: "hmm i'm kinda craving something toasty...", wants: 'pastries' },
+      { label: 'Mood 2/4 · Perking Up (25%)', craving: 'ooh something cozy to sip sounds nice~', wants: 'drinks' },
+      { label: 'Mood 3/4 · Cozy (50%)', craving: 'maybe a sweet dessert to top it off?', wants: 'desserts' },
+      { label: 'Mood 4/4 · Almost There (75%)', craving: 'one more treat needed to check out', wants: 'any' },
+      { label: 'Mood MAX · Super Cozy (100%)', craving: 'mood bar full! hit Order Now for your receipt~', wants: null }
+    ];
+
     let mode = 'customer';
     let cat = 'pastries';
     let activeBubble = '';
-    // tray entries: { id, tag }
     let tray = [];
+    let moodStep = 0;
+    let wrongCravingHint = '';
     let stars = 5;
     let shiftIndex = 0;
     let completedOrders = [];
@@ -871,6 +880,8 @@
     function startMode(selected) {
       mode = selected;
       tray = [];
+      moodStep = 0;
+      wrongCravingHint = '';
       shiftIndex = 0;
       completedOrders = [];
 
@@ -953,6 +964,20 @@
         return;
       }
 
+      if (mode === 'customer') {
+        const stage = MOOD_STAGES[moodStep];
+        if (stage.wants) {
+          const matches = stage.wants === 'any' || item.cat === stage.wants;
+          if (matches) {
+            moodStep = Math.min(4, moodStep + 1);
+            wrongCravingHint = '';
+          } else {
+            moodStep = Math.max(0, moodStep - 1);
+            wrongCravingHint = `not quite that craving~ (-25% mood)`;
+          }
+        }
+      }
+
       tray.push({ id, tag: activeBubble });
       renderTray();
     }
@@ -964,20 +989,10 @@
 
     function updateMoodBar() {
       if (mode !== 'customer') return;
-      const count = Math.min(tray.length, 4);
-      const pct = count * 25;
-      document.getElementById('mood-fill').style.width = `${pct}%`;
-
-      const stages = [
-        { label: 'Mood 1/4 · Sleepy (0%)', craving: "hmm i'm kinda craving something toasty..." },
-        { label: 'Mood 2/4 · Perking Up (25%)', craving: 'ooh something cozy to sip sounds nice~' },
-        { label: 'Mood 3/4 · Cozy (50%)', craving: 'maybe a sweet dessert to top it off?' },
-        { label: 'Mood 4/4 · Warm & Happy (75%)', craving: 'one more treat or ready to check out!' },
-        { label: 'Mood MAX · Super Cozy (100%)', craving: 'mood bar full! hit Order Now for your receipt~' }
-      ];
-      const st = stages[count];
+      const st = MOOD_STAGES[moodStep];
+      document.getElementById('mood-fill').style.width = `${moodStep * 25}%`;
       document.getElementById('mood-stage-label').textContent = st.label;
-      document.getElementById('mood-craving-text').textContent = st.craving;
+      document.getElementById('mood-craving-text').textContent = wrongCravingHint || st.craving;
     }
 
     function renderTray() {
@@ -1055,6 +1070,8 @@
     function resetAfterBroke() {
       document.getElementById('broke-modal').classList.remove('open');
       tray = [];
+      moodStep = 0;
+      wrongCravingHint = '';
       renderTray();
     }
 
@@ -1239,6 +1256,8 @@
 
       if (mode === 'customer') {
         tray = [];
+        moodStep = 0;
+        wrongCravingHint = '';
         renderTray();
       } else {
         shiftIndex = 0;
