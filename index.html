@@ -34,6 +34,10 @@
       --alert-bg: linear-gradient(180deg, #f8d4da 0%, #efb4be 100%);
       --alert-wash: #faecee;
       --gloss: inset 0 2px 0 rgba(255, 255, 255, 0.78), inset 0 -2px 0 rgba(63, 29, 14, 0.12);
+
+      /* Custom Cafe Cursors */
+      --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 2 L19 14 L12.5 15 L16 21.5 L12.5 23 L9 16.5 L5 20 Z' fill='%23a2663c' stroke='%233f1d0e' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+      --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='9' fill='%23eab9c4' stroke='%233f1d0e' stroke-width='2.2'/%3E%3Ccircle cx='13' cy='13' r='3.5' fill='%233f1d0e'/%3E%3C/svg%3E") 13 13, pointer;
     }
 
     * {
@@ -55,9 +59,22 @@
       padding: 18px 14px;
       position: relative;
       overflow-x: hidden;
+      cursor: var(--cursor-default);
     }
 
-    /* Gentle background shimmer & floating sparkles */
+    button,
+    .role-tile,
+    .food-row-card,
+    .qty-btn,
+    .star-btn,
+    .tab-btn,
+    .bubble-pill,
+    .arrow-btn,
+    .btn {
+      cursor: var(--cursor-pointer);
+    }
+
+    /* Gentle background shimmer */
     body::before {
       content: '';
       position: fixed;
@@ -103,7 +120,6 @@
       overflow: hidden;
     }
 
-    /* Subtle diagonal gloss sheen across outer frame */
     .gloss-shell::after {
       content: '';
       position: absolute;
@@ -168,7 +184,6 @@
       font-family: 'Fredoka', sans-serif;
       font-size: 0.98rem;
       font-weight: 700;
-      cursor: pointer;
       box-shadow: var(--gloss), 0 3px 0 var(--brown);
       transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
     }
@@ -204,7 +219,6 @@
       font-size: 0.88rem;
       font-weight: 700;
       line-height: 1;
-      cursor: pointer;
       box-shadow: var(--gloss), 0 2px 0 var(--brown);
       transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease;
     }
@@ -253,7 +267,6 @@
       border: 2.5px solid var(--brown);
       border-radius: 18px;
       padding: 16px 12px;
-      cursor: pointer;
       box-shadow: var(--gloss), 0 3px 0 var(--brown);
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
     }
@@ -361,7 +374,7 @@
       font-weight: 700;
     }
 
-    /* Aligned 3-Column Shop Grid (equal height, no empty gaps!) */
+    /* Aligned 3-Column Shop Grid */
     .shop-grid {
       display: grid;
       grid-template-columns: 165px 1fr 275px;
@@ -392,7 +405,6 @@
       font-size: 0.96rem;
       font-weight: 700;
       text-align: left;
-      cursor: pointer;
       box-shadow: var(--gloss), 0 2px 0 var(--brown);
       transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
     }
@@ -443,7 +455,6 @@
       font-family: 'Fredoka', sans-serif;
       font-size: 0.76rem;
       font-weight: 700;
-      cursor: pointer;
       box-shadow: var(--gloss);
       transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
     }
@@ -475,7 +486,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      cursor: pointer;
       box-shadow: var(--gloss), 0 3px 0 var(--brown);
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
     }
@@ -616,7 +626,6 @@
       background: var(--accent-pink);
       color: var(--brown);
       font-weight: 700;
-      cursor: pointer;
     }
 
     .qty-btn:hover {
@@ -652,7 +661,7 @@
       border-radius: 22px;
       padding: 20px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       max-height: 88vh;
       overflow-y: auto;
       box-shadow: var(--gloss), 0 6px 0 var(--brown);
@@ -687,7 +696,6 @@
       border: 2px solid var(--brown);
       border-radius: 10px;
       padding: 5px 9px;
-      cursor: pointer;
       font-size: 1rem;
       transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
@@ -714,6 +722,28 @@
       margin-left: 4px;
     }
 
+    /* Scrollable Clipboard Feed + Side Delete Option */
+    .clipboard-scroll {
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .clipboard-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .clipboard-scroll::-webkit-scrollbar-thumb {
+      background: var(--caramel);
+      border: 1.5px solid var(--brown);
+      border-radius: 999px;
+    }
+
+    .clipboard-scroll::-webkit-scrollbar-track {
+      background: var(--tan);
+      border-radius: 999px;
+    }
+
     .clip-note {
       background: var(--tan);
       border: 2px solid var(--brown);
@@ -721,10 +751,33 @@
       padding: 9px 11px;
       margin-bottom: 8px;
       font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .clip-note:nth-child(even) {
       background: var(--matcha-soft);
+    }
+
+    .clip-del-btn {
+      background: var(--accent-pink);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: var(--gloss);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .clip-del-btn:hover {
+      transform: scale(1.05);
+      background: #f29fb0;
     }
 
     .progress-track {
@@ -1009,7 +1062,7 @@
         <div class="pixel" style="font-size: 0.95rem;">CAFE CLIPBOARD</div>
         <button class="btn btn-sec small-btn" onclick="closeClipboard()">Close</button>
       </div>
-      <div id="clipboard-feed"></div>
+      <div class="clipboard-scroll" id="clipboard-feed"></div>
     </div>
   </div>
 
@@ -1045,7 +1098,7 @@
 
     const DEFAULT_CLIPBOARD = [
       { name: 'peter', stars: 5, text: 'Great experience love small devs!' },
-      { name: 'zxo', stars: 5, text: 'stock is fresh, keep the tray moving~' }
+      { name: 'aj', stars: 1, text: 'made this whole thing and still gave myself one star lol' }
     ];
 
     const MOOD_STAGES = [
@@ -1069,12 +1122,45 @@
     let pendingReceiptText = '';
     let pendingBrokeText = '';
 
-    /* Gentle Generated Web Audio Cozy Chimes */
+    /* Gentle Generated Web Audio SFX + Cozy Chimes */
     let audioCtx = null;
     let musicTimer = null;
     let musicPlaying = false;
     const CHIME_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
     let chimeStep = 0;
+
+    function ensureAudioContext() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playClickSound(freq = 640, duration = 0.065, vol = 0.03) {
+      try {
+        const ctx = ensureAudioContext();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + duration);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.01);
+      } catch (e) {}
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, .role-tile, .food-row-card')) {
+        playClickSound(620, 0.055, 0.024);
+      }
+    });
 
     function toggleCozyMusic() {
       musicPlaying = !musicPlaying;
@@ -1084,8 +1170,7 @@
       });
 
       if (musicPlaying) {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        ensureAudioContext();
         playGentleChime();
         musicTimer = setInterval(playGentleChime, 1100);
       } else {
@@ -1115,14 +1200,22 @@
 
     function loadClipboard() {
       try {
-        const saved = JSON.parse(localStorage.getItem('cozy_cafe_clipboard_v2'));
-        if (Array.isArray(saved) && saved.length) return saved;
+        const saved = JSON.parse(localStorage.getItem('cozy_cafe_clipboard_v3'));
+        if (Array.isArray(saved)) return saved;
       } catch (e) {}
       return [...DEFAULT_CLIPBOARD];
     }
 
     function saveClipboard(list) {
-      localStorage.setItem('cozy_cafe_clipboard_v2', JSON.stringify(list));
+      localStorage.setItem('cozy_cafe_clipboard_v3', JSON.stringify(list));
+    }
+
+    function deleteClipboardNote(index) {
+      playClickSound(420, 0.08, 0.03);
+      const list = loadClipboard();
+      list.splice(index, 1);
+      saveClipboard(list);
+      renderClipboardFeed();
     }
 
     function showScreen(id) {
@@ -1229,6 +1322,8 @@
       const item = ITEMS.find(i => i.id === id);
       if (!item) return;
 
+      playClickSound(780, 0.075, 0.03);
+
       if (mode === 'customer' && getTrayTotal() + item.price > BUDGET_LIMIT + 0.0001) {
         openBrokeReceipt(item.name);
         return;
@@ -1247,7 +1342,6 @@
           }
         }
       } else {
-        // Quietly track if barista grabs an item not on the current ticket or too many of one item
         const target = BARISTA_SHIFT_ORDERS[shiftIndex];
         const req = target.items.find(r => r.id === id);
         const alreadyInTray = tray.filter(e => e.id === id).length;
@@ -1261,6 +1355,7 @@
     }
 
     function removeTrayIndex(idx) {
+      playClickSound(460, 0.065, 0.025);
       tray.splice(idx, 1);
       renderTray();
     }
@@ -1567,15 +1662,28 @@
       showScreen('again-screen');
     }
 
-    function openClipboard() {
+    function renderClipboardFeed() {
       const list = loadClipboard();
-      document.getElementById('clipboard-feed').innerHTML = list.map(entry => {
+      const feed = document.getElementById('clipboard-feed');
+      if (!list.length) {
+        feed.innerHTML = `<div class="tray-empty">Clipboard is clear~</div>`;
+        return;
+      }
+
+      feed.innerHTML = list.map((entry, idx) => {
         const starStr = '★'.repeat(entry.stars || 5);
         return `<div class="clip-note">
-          <div style="font-weight: 700; margin-bottom: 3px;">${escapeHtml(entry.name)} ${starStr}</div>
-          <div style="color: var(--brown-light);">"${escapeHtml(entry.text)}"</div>
+          <div style="min-width:0;">
+            <div style="font-weight: 700; margin-bottom: 3px;">${escapeHtml(entry.name)} ${starStr}</div>
+            <div style="color: var(--brown-light);">"${escapeHtml(entry.text)}"</div>
+          </div>
+          <button type="button" class="clip-del-btn" onclick="deleteClipboardNote(${idx})">Delete</button>
         </div>`;
       }).join('');
+    }
+
+    function openClipboard() {
+      renderClipboardFeed();
       document.getElementById('clipboard-modal').classList.add('open');
     }
 
