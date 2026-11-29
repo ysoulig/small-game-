@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6ede2;
+      --dot: #e2d1bc;
+      --frame-green: linear-gradient(180deg, #d7efe0 0%, #bce0c9 100%);
+      --cream: linear-gradient(180deg, #fffdf9 0%, #fcf4e8 100%);
+      --cream-solid: #fffdf9;
+      --tan: linear-gradient(180deg, #f8ecdc 0%, #ebd6bc 100%);
+      --tan-hover: linear-gradient(180deg, #fcefe0 0%, #e3c8a8 100%);
+      --pink: linear-gradient(180deg, #ffdce3 0%, #f4b7c4 100%);
+      --pink-active: linear-gradient(180deg, #e593a6 0%, #cf7489 100%);
+      --mint-pill: linear-gradient(180deg, #e2f5ea 0%, #c4e8d2 100%);
+      --tray-bg: linear-gradient(180deg, #f7e6eb 0%, #e7d8e8 100%);
+      --brown: #4b3126;
+      --brown-light: #7a5545;
+      --star-gold: #f5b700;
+      --star-glow: rgba(245, 183, 0, 0.55);
+      --alert-bg: linear-gradient(180deg, #ffd9df 0%, #f9b8c3 100%);
+      --alert-wash: #ffeef1;
+      --gloss: inset 0 2px 0 rgba(255, 255, 255, 0.88), inset 0 -2px 0 rgba(75, 49, 38, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--brown);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 2px, transparent 2px);
+      background-size: 20px 20px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .pixel {
+      font-family: 'Silkscreen', monospace;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 980px;
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .gloss-shell {
+      background: var(--frame-green);
+      border: 3px solid var(--brown);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: var(--gloss), 0 6px 0 var(--brown);
+    }
+
+    .gloss-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 253, 249, 0.72);
+      border: 2px solid var(--brown);
+      border-radius: 16px;
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--gloss);
+    }
+
+    .gloss-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .gloss-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--brown);
+      background: #ffdce3;
+    }
+
+    .gloss-dot:nth-child(2) {
+      background: #fff0b8;
+    }
+
+    .gloss-dot:nth-child(3) {
+      background: #c4e8d2;
+    }
+
+    .card-box {
+      background: var(--cream);
+      border: 2.5px solid var(--brown);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: var(--gloss), 0 4px 0 var(--brown);
+    }
+
+    .btn {
+      background: var(--pink);
+      color: var(--brown);
+      border: 2.5px solid var(--brown);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--gloss), 0 3px 0 var(--brown);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: var(--pink-active);
+      color: #fffdf9;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: var(--gloss), 0 1px 0 var(--brown);
+    }
+
+    .btn-sec {
+      background: var(--tan);
+      color: var(--brown);
+    }
+
+    .btn-sec:hover {
+      background: var(--tan-hover);
+      color: var(--brown);
+    }
+
+    .arrow-btn {
+      background: var(--tan);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--gloss), 0 2px 0 var(--brown);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease;
+    }
+
+    .arrow-btn:hover {
+      transform: translateY(-2px);
+      background: var(--pink);
+    }
+
+    .input-field, .textarea-field {
+      width: 100%;
+      background: var(--cream-solid);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .textarea-field {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .center-card {
+      max-width: 460px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 24px 20px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0 14px;
+    }
+
+    .role-tile {
+      background: var(--tan);
+      border: 2.5px solid var(--brown);
+      border-radius: 18px;
+      padding: 16px 12px;
+      cursor: pointer;
+      box-shadow: var(--gloss), 0 3px 0 var(--brown);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+    }
+
+    .role-tile:nth-child(2) {
+      background: var(--pink);
+    }
+
+    .role-tile:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: var(--mint-pill);
+    }
+
+    .small-btn {
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Customer Mood + Craving Bar */
+    .mood-banner {
+      background: var(--pink);
+      border: 2.5px solid var(--brown);
+      border-radius: 18px;
+      padding: 11px 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--gloss), 0 4px 0 var(--brown);
+      display: none;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mood-banner.show {
+      display: block;
+    }
+
+    .mood-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mood-craving {
+      background: var(--cream-solid);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      color: var(--brown);
+    }
+
+    .mood-track {
+      width: 100%;
+      height: 11px;
+      background: var(--cream-solid);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mood-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pink-active);
+      transition: width 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Barista Order Ticket Banner */
+    .ticket-banner {
+      background: var(--mint-pill);
+      border: 2.5px solid var(--brown);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--gloss), 0 4px 0 var(--brown);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .ticket-banner.show {
+      display: flex;
+    }
+
+    .ticket-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .ticket-chip {
+      background: var(--cream-solid);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 165px 1fr 270px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .nav-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--tan);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--gloss), 0 2px 0 var(--brown);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateX(3px);
+      background: var(--mint-pill);
+    }
+
+    .tab-btn.active {
+      background: var(--pink);
+      color: var(--brown);
+    }
+
+    /* Small Bubble Toggles above Menu */
+    .bubble-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .bubble-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--brown-light);
+      margin-right: 2px;
+    }
+
+    .bubble-pill {
+      background: var(--tan);
+      color: var(--brown);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--gloss);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+    }
+
+    .bubble-pill:hover {
+      transform: translateY(-2px);
+      background: var(--mint-pill);
+    }
+
+    .bubble-pill.active {
+      background: var(--pink);
+      color: var(--brown);
+      box-shadow: var(--gloss), 0 2px 0 var(--brown);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .food-tile {
+      background: var(--tan);
+      border: 2px solid var(--brown);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--gloss), 0 3px 0 var(--brown);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+    }
+
+    .food-tile:nth-child(even) {
+      background: var(--pink);
+    }
+
+    .food-tile:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: var(--mint-pill);
+    }
+
+    .food-tile:hover .food-img {
+      animation: wiggle 0.4s ease-in-out;
+    }
+
+    .food-img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      display: block;
+      margin: 0 auto 6px;
+    }
+
+    .food-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .food-price {
+      font-size: 0.78rem;
+      color: var(--brown-light);
+    }
+
+    .tray-card {
+      background: var(--tray-bg);
+      border: 2.5px solid var(--brown);
+      border-radius: 22px;
+      padding: 15px;
+      box-shadow: var(--gloss), 0 5px 0 var(--brown);
+    }
+
+    .budget-pill {
+      background: var(--mint-pill);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: var(--gloss);
+    }
+
+    .tray-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin: 10px 0 12px;
+      padding-right: 3px;
+    }
+
+    .tray-empty {
+      background: rgba(255, 253, 249, 0.78);
+      border: 2px dashed var(--brown-light);
+      border-radius: 12px;
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--brown-light);
+    }
+
+    .tray-row {
+      background: var(--cream-solid);
+      border: 2px solid var(--brown);
+      border-radius: 12px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: var(--gloss);
+      animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tray-mini-img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .tray-tag {
+      display: inline-block;
+      background: var(--mint-pill);
+      border: 1.5px solid var(--brown);
+      border-radius: 999px;
+      padding: 0 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .qty-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--brown);
+      background: var(--pink);
+      color: var(--brown);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      background: var(--mint-pill);
+    }
+
+    .credit-line {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--brown-light);
+      margin-top: 10px;
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(75, 49, 38, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--cream);
+      border: 3px solid var(--brown);
+      border-radius: 22px;
+      padding: 20px;
+      width: 100%;
+      max-width: 410px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--gloss), 0 6px 0 var(--brown);
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-card.broke-receipt {
+      background: var(--alert-bg);
+    }
+
+    .broke-note {
+      background: var(--alert-wash);
+      border: 2px solid var(--brown);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .star-pick {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .star-btn {
+      background: var(--tan);
+      color: var(--brown-light);
+      border: 2px solid var(--brown);
+      border-radius: 10px;
+      padding: 5px 9px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .star-btn:hover {
+      transform: translateY(-2px) scale(1.12);
+      background: #fff3c4;
+      color: var(--star-gold);
+      box-shadow: 0 0 10px var(--star-glow);
+    }
+
+    .star-btn.picked {
+      background: #fff0b8;
+      color: var(--star-gold);
+      border-color: var(--brown);
+      box-shadow: 0 0 12px var(--star-glow), 0 2px 0 var(--brown);
+      text-shadow: 0 0 6px var(--star-glow);
+    }
+
+    .star-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brown-light);
+      margin-left: 4px;
+    }
+
+    .clip-note {
+      background: var(--tan);
+      border: 2px solid var(--brown);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .clip-note:nth-child(even) {
+      background: var(--pink);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--tan);
+      border: 2px solid var(--brown);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pink-active);
+      transition: width 0.2s ease;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-6deg) scale(1.06); }
+      70% { transform: rotate(6deg) scale(1.06); }
+    }
+
+    @media (max-width: 800px) {
+      .shop-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PLAY SCREEN -->
+  <section id="play-screen" class="screen active">
+    <div class="gloss-shell center-card">
+      <div class="gloss-bar">
+        <div class="gloss-dots">
+          <span class="gloss-dot"></span>
+          <span class="gloss-dot"></span>
+          <span class="gloss-dot"></span>
+        </div>
+        <span class="pixel" style="font-size: 0.72rem;">COZY.SYS</span>
+      </div>
+
+      <div class="card-box">
+        <h1 style="font-size: 2rem; margin-bottom: 6px;">Cozy Cafe</h1>
+        <p style="font-size: 0.9rem; color: var(--brown-light); margin-bottom: 18px;">
+          order treats as a customer or run a 4-order shift as barista~
+        </p>
+        <button class="btn" style="padding: 11px 32px; font-size: 1.05rem;" onclick="goToRoleSelect()">Play</button>
+      </div>
+
+      <div class="credit-line">crafted by zxo</div>
+    </div>
+  </section>
+
+  <!-- 2. ROLE SELECT SCREEN -->
+  <section id="role-screen" class="screen">
+    <div class="gloss-shell center-card">
+      <div class="gloss-bar">
+        <button type="button" class="arrow-btn" title="Back" onclick="showScreen('play-screen')">←</button>
+        <span class="pixel" style="font-size: 0.72rem;">ROLE SELECT</span>
+        <button type="button" class="btn btn-sec small-btn" onclick="openClipboard()">Clipboard</button>
+      </div>
+
+      <div class="card-box">
+        <h2 style="font-size: 1.5rem; margin-bottom: 6px;">Pick Your Role</h2>
+        <p style="font-size: 0.88rem; color: var(--brown-light);">how are we hanging out at the cafe today?</p>
+
+        <div class="role-grid">
+          <div class="role-tile" onclick="startMode('customer')">
+            <div style="font-size: 1.5rem; margin-bottom: 4px;">🛍️</div>
+            <div style="font-weight: 700;">Customer</div>
+            <div style="font-size: 0.78rem; color: var(--brown-light);">25.0C budget · 4 mood stages</div>
+          </div>
+          <div class="role-tile" onclick="startMode('barista')">
+            <div style="font-size: 1.5rem; margin-bottom: 4px;">☕</div>
+            <div style="font-weight: 700;">Barista</div>
+            <div style="font-size: 0.78rem; color: var(--brown-light);">complete 4 orders &amp; log shift</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="credit-line">crafted by zxo</div>
+    </div>
+  </section>
+
+  <!-- 3. SHOP SCREEN (CUSTOMER & BARISTA) -->
+  <section id="shop-screen" class="screen">
+    <div class="gloss-shell">
+      <div class="gloss-bar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="arrow-btn" title="Switch Role" onclick="showScreen('role-screen')">←</button>
+          <span class="pixel" style="font-size: 0.95rem;" id="mode-badge">CUSTOMER</span>
+          <span style="font-size: 0.84rem; color: var(--brown-light);" id="shift-status"></span>
+        </div>
+        <button type="button" class="btn btn-sec small-btn" onclick="openClipboard()">Clipboard</button>
+      </div>
+
+      <!-- Customer 4-Stage Mood Bar -->
+      <div class="mood-banner" id="mood-banner">
+        <div class="mood-top">
+          <span id="mood-stage-label">Mood 1/4 · Sleepy (0%)</span>
+          <span class="mood-craving" id="mood-craving-text">hmm i'm kinda craving something toasty...</span>
+        </div>
+        <div class="mood-track">
+          <div class="mood-fill" id="mood-fill"></div>
+        </div>
+      </div>
+
+      <!-- Barista Order Pop-Up Ticket -->
+      <div class="ticket-banner" id="ticket-banner">
+        <div>
+          <div style="font-weight: 700; font-size: 0.95rem;" id="ticket-from">Order #1</div>
+          <div class="ticket-pills" id="ticket-items"></div>
+        </div>
+        <div style="font-size: 0.8rem; color: var(--brown-light);" id="ticket-hint">
+          add matching items to tray
+        </div>
+      </div>
+
+      <div class="shop-grid">
+        <!-- Left Category Tabs -->
+        <aside class="card-box">
+          <div class="nav-stack">
+            <button class="tab-btn active" data-cat="pastries">Pastries</button>
+            <button class="tab-btn" data-cat="desserts">Desserts</button>
+            <button class="tab-btn" data-cat="drinks">Drinks</button>
+          </div>
+        </aside>
+
+        <!-- Center Bubble Toggles + Image Menu -->
+        <main class="card-box">
+          <div class="bubble-row" id="bubble-row">
+            <span class="bubble-label">prep:</span>
+            <button type="button" class="bubble-pill active" data-tag="" onclick="pickBubble(this)">standard</button>
+            <button type="button" class="bubble-pill" data-tag="warmed up" onclick="pickBubble(this)">warmed up</button>
+            <button type="button" class="bubble-pill" data-tag="extra sweet" onclick="pickBubble(this)">extra sweet</button>
+            <button type="button" class="bubble-pill" data-tag="extra cozy" onclick="pickBubble(this)">extra cozy</button>
+          </div>
+          <div class="menu-grid" id="menu-grid"></div>
+        </main>
+
+        <!-- Right Tray -->
+        <aside class="tray-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-weight: 700; font-size: 1rem;">Your Tray</span>
+            <span class="budget-pill pixel" id="budget-pill" style="display:none;">left: 25.0C</span>
+          </div>
+          <div class="tray-list" id="tray-list">
+            <div class="tray-empty">Empty tray~</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 10px;">
+            <span>Total</span>
+            <span class="pixel"><span id="tray-total">0.0</span>C</span>
+          </div>
+          <button class="btn" style="width: 100%;" id="action-btn" onclick="handleMainAction()">Order Now</button>
+        </aside>
+      </div>
+
+      <div class="credit-line" id="bottom-credit">crafted by zxo</div>
+    </div>
+  </section>
+
+  <!-- PREP WAIT MODAL (CUSTOMER) -->
+  <div class="modal-bg" id="prep-modal">
+    <div class="modal-card" style="text-align: center;">
+      <div class="pixel" style="font-size: 0.95rem;">PREPARING ORDER...</div>
+      <p style="font-size: 0.85rem; color: var(--brown-light); margin-top: 4px;">packing your treats into the tray~</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="prep-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BROKE / DINE-AND-DASH LIGHT RED RECEIPT MODAL -->
+  <div class="modal-bg" id="broke-modal">
+    <div class="modal-card broke-receipt">
+      <div style="text-align: center; border-bottom: 2px dashed var(--brown); padding-bottom: 10px; margin-bottom: 12px;">
+        <div class="pixel" style="font-size: 1rem;">UNPAID TAB ALERT</div>
+        <div style="font-size: 0.78rem; color: var(--brown-light);">budget limit: 25.0C</div>
+      </div>
+
+      <div id="broke-items" style="font-size: 0.88rem; margin-bottom: 10px;"></div>
+
+      <div class="broke-note" id="broke-note">
+        caught red-handed!! out of coins—don't try to dash out the door with an unpaid tray!!
+      </div>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-sec small-btn" style="flex: 1;" onclick="downloadBrokeReceipt()">Download .txt</button>
+        <button class="btn small-btn" style="flex: 1;" onclick="resetAfterBroke()">Reset Tray</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEIPT + REVIEW MODAL -->
+  <div class="modal-bg" id="receipt-modal">
+    <div class="modal-card">
+      <div style="text-align: center; border-bottom: 2px dashed var(--brown-light); padding-bottom: 10px; margin-bottom: 12px;">
+        <div class="pixel" style="font-size: 1rem;" id="receipt-title">COZY CAFE RECEIPT</div>
+        <div style="font-size: 0.78rem; color: var(--brown-light);" id="receipt-meta"></div>
+      </div>
+
+      <div id="receipt-body" style="font-size: 0.88rem; margin-bottom: 10px;"></div>
+
+      <div id="receipt-note" style="background: var(--pink); border: 2px solid var(--brown); border-radius: 12px; padding: 8px 10px; font-size: 0.84rem; font-weight: 600; text-align: center; margin-bottom: 14px;"></div>
+
+      <div style="border-top: 2px dashed var(--brown-light); padding-top: 12px;">
+        <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 6px;">Pin to Clipboard</div>
+        <input type="text" class="input-field" id="entry-name" placeholder="your name or username..." style="margin-bottom: 8px;">
+        <div class="star-pick" id="star-pick">
+          <button type="button" class="star-btn picked" data-stars="1" onclick="setStars(1)">★</button>
+          <button type="button" class="star-btn picked" data-stars="2" onclick="setStars(2)">★</button>
+          <button type="button" class="star-btn picked" data-stars="3" onclick="setStars(3)">★</button>
+          <button type="button" class="star-btn picked" data-stars="4" onclick="setStars(4)">★</button>
+          <button type="button" class="star-btn picked" data-stars="5" onclick="setStars(5)">★</button>
+          <span class="star-label" id="star-count-label">5/5</span>
+        </div>
+        <textarea class="textarea-field" id="entry-text" placeholder="write a quick note or review..."></textarea>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+        <button class="btn btn-sec small-btn" style="flex: 1;" onclick="downloadCurrentReceipt()">Download .txt</button>
+        <button class="btn small-btn" style="flex: 1;" onclick="submitToClipboard()">Post &amp; Finish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIPBOARD MODAL -->
+  <div class="modal-bg" id="clipboard-modal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div class="pixel" style="font-size: 0.95rem;">CAFE CLIPBOARD</div>
+        <button class="btn btn-sec small-btn" onclick="closeClipboard()">Close</button>
+      </div>
+      <div id="clipboard-feed"></div>
+    </div>
+  </div>
+
+  <script>
+    const BUDGET_LIMIT = 25.0;
+
+    const ITEMS = [
+      // Pastries
+      { id: 'croissant', name: 'Croissant', cat: 'pastries', price: 3.8, img: 'image/Untitled167_20261129100323.png' },
+      { id: 'cinnamon-roll', name: 'Cinnamon Roll', cat: 'pastries', price: 4.2, img: 'image/Untitled167_20261129100328.png' },
+      { id: 'steamed-bun', name: 'Steamed Bun', cat: 'pastries', price: 3.5, img: 'image/Untitled167_20261129100332.png' },
+      { id: 'danish', name: 'Fruit Danish', cat: 'pastries', price: 4.5, img: 'image/Untitled167_20261129100335.png' },
+
+      // Desserts
+      { id: 'macarons', name: 'Macarons', cat: 'desserts', price: 4.8, img: 'image/Untitled167_20261129100407.png' },
+      { id: 'cheesecake', name: 'Cherry Cheesecake', cat: 'desserts', price: 6.2, img: 'image/Untitled167_20261129100415.png' },
+      { id: 'tiramisu', name: 'Tiramisu', cat: 'desserts', price: 5.8, img: 'image/Untitled167_20261129100419.png' },
+      { id: 'shortcake', name: 'Shortcake', cat: 'desserts', price: 6.5, img: 'image/Untitled167_20261129100422.png' },
+
+      // Drinks
+      { id: 'matcha', name: 'Matcha Latte', cat: 'drinks', price: 5.8, img: 'image/Untitled167_20261129100452.png' },
+      { id: 'boba', name: 'Milk Tea', cat: 'drinks', price: 5.0, img: 'image/Untitled167_20261129100455.png' },
+      { id: 'hot-cocoa', name: 'Hot Cocoa', cat: 'drinks', price: 4.4, img: 'image/Untitled167_20261129100459.png' },
+      { id: 'iced-coffee', name: 'Iced Coffee', cat: 'drinks', price: 4.5, img: 'image/Untitled167_20261129100504.png' }
+    ];
+
+    const BARISTA_SHIFT_ORDERS = [
+      { from: 'zxo', items: [{ id: 'matcha', qty: 1 }, { id: 'croissant', qty: 1 }] },
+      { from: 'min', items: [{ id: 'boba', qty: 2 }, { id: 'shortcake', qty: 1 }] },
+      { from: 'regular #2', items: [{ id: 'cinnamon-roll', qty: 1 }, { id: 'iced-coffee', qty: 1 }] },
+      { from: 'late night visitor', items: [{ id: 'hot-cocoa', qty: 2 }, { id: 'macarons', qty: 1 }] }
+    ];
+
+    const DEFAULT_CLIPBOARD = [
+      { name: 'peter', stars: 5, text: 'Great experience love small devs!' },
+      { name: 'zxo', stars: 5, text: 'stock is fresh, keep the tray moving~' }
+    ];
+
+    const MOOD_STAGES = [
+      { label: 'Mood 1/4 · Sleepy (0%)', craving: "hmm i'm kinda craving something toasty...", wants: 'pastries' },
+      { label: 'Mood 2/4 · Perking Up (25%)', craving: 'ooh something cozy to sip sounds nice~', wants: 'drinks' },
+      { label: 'Mood 3/4 · Cozy (50%)', craving: 'maybe a sweet dessert to top it off?', wants: 'desserts' },
+      { label: 'Mood 4/4 · Almost There (75%)', craving: 'one more treat needed to check out', wants: 'any' },
+      { label: 'Mood MAX · Super Cozy (100%)', craving: 'mood bar full! hit Order Now for your receipt~', wants: null }
+    ];
+
+    let mode = 'customer';
+    let cat = 'pastries';
+    let activeBubble = '';
+    let tray = [];
+    let moodStep = 0;
+    let wrongCravingHint = '';
+    let stars = 5;
+    let shiftIndex = 0;
+    let completedOrders = [];
+    let pendingReceiptText = '';
+    let pendingBrokeText = '';
+
+    function loadClipboard() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('cozy_cafe_clipboard_v2'));
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch (e) {}
+      return [...DEFAULT_CLIPBOARD];
+    }
+
+    function saveClipboard(list) {
+      localStorage.setItem('cozy_cafe_clipboard_v2', JSON.stringify(list));
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function goToRoleSelect() {
+      showScreen('role-screen');
+    }
+
+    function startMode(selected) {
+      mode = selected;
+      tray = [];
+      moodStep = 0;
+      wrongCravingHint = '';
+      shiftIndex = 0;
+      completedOrders = [];
+
+      document.getElementById('mode-badge').textContent = mode === 'customer' ? 'CUSTOMER' : 'BARISTA';
+      document.getElementById('action-btn').textContent = mode === 'customer' ? 'Order Now' : 'Serve Order';
+      document.getElementById('bottom-credit').textContent = mode === 'customer' ? 'crafted by zxo' : 'made by zxo';
+
+      const moodBanner = document.getElementById('mood-banner');
+      const ticketBanner = document.getElementById('ticket-banner');
+      const budgetPill = document.getElementById('budget-pill');
+
+      if (mode === 'customer') {
+        moodBanner.classList.add('show');
+        ticketBanner.classList.remove('show');
+        budgetPill.style.display = 'inline-block';
+        document.getElementById('shift-status').textContent = 'budget: 25.0C';
+      } else {
+        moodBanner.classList.remove('show');
+        ticketBanner.classList.add('show');
+        budgetPill.style.display = 'none';
+        renderTicket();
+      }
+
+      renderMenu();
+      renderTray();
+      showScreen('shop-screen');
+    }
+
+    function pickBubble(btn) {
+      document.querySelectorAll('.bubble-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      activeBubble = btn.dataset.tag || '';
+    }
+
+    function renderTicket() {
+      const ticket = BARISTA_SHIFT_ORDERS[shiftIndex];
+      document.getElementById('shift-status').textContent = `order ${shiftIndex + 1} of ${BARISTA_SHIFT_ORDERS.length}`;
+      document.getElementById('ticket-from').textContent = `Order #${shiftIndex + 1} · from ${ticket.from}`;
+      document.getElementById('ticket-hint').textContent = 'match items in tray & hit Serve Order';
+      document.getElementById('ticket-items').innerHTML = ticket.items.map(req => {
+        const item = ITEMS.find(i => i.id === req.id);
+        return `<span class="ticket-chip">${item.name} x${req.qty}</span>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        cat = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const list = ITEMS.filter(i => i.cat === cat);
+      grid.innerHTML = list.map(item => `
+        <div class="food-tile" onclick="addTray('${item.id}')">
+          <img class="food-img" src="${item.img}" alt="${item.name}">
+          <div class="food-label">${item.name}</div>
+          <div class="food-price pixel">${item.price.toFixed(1)}C</div>
+        </div>
+      `).join('');
+    }
+
+    function getTrayTotal() {
+      return tray.reduce((sum, entry) => {
+        const item = ITEMS.find(i => i.id === entry.id);
+        return sum + (item ? item.price : 0);
+      }, 0);
+    }
+
+    function addTray(id) {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+
+      if (mode === 'customer' && getTrayTotal() + item.price > BUDGET_LIMIT + 0.0001) {
+        openBrokeReceipt(item.name);
+        return;
+      }
+
+      if (mode === 'customer') {
+        const stage = MOOD_STAGES[moodStep];
+        if (stage.wants) {
+          const matches = stage.wants === 'any' || item.cat === stage.wants;
+          if (matches) {
+            moodStep = Math.min(4, moodStep + 1);
+            wrongCravingHint = '';
+          } else {
+            moodStep = Math.max(0, moodStep - 1);
+            wrongCravingHint = 'not quite that craving~ (-25% mood)';
+          }
+        }
+      }
+
+      tray.push({ id, tag: activeBubble });
+      renderTray();
+    }
+
+    function removeTrayIndex(idx) {
+      tray.splice(idx, 1);
+      renderTray();
+    }
+
+    function updateMoodBar() {
+      if (mode !== 'customer') return;
+      const st = MOOD_STAGES[moodStep];
+      document.getElementById('mood-fill').style.width = `${moodStep * 25}%`;
+      document.getElementById('mood-stage-label').textContent = st.label;
+      document.getElementById('mood-craving-text').textContent = wrongCravingHint || st.craving;
+    }
+
+    function renderTray() {
+      const box = document.getElementById('tray-list');
+      const total = getTrayTotal();
+
+      if (mode === 'customer') {
+        const left = Math.max(0, BUDGET_LIMIT - total);
+        document.getElementById('budget-pill').textContent = `left: ${left.toFixed(1)}C`;
+      }
+
+      if (!tray.length) {
+        box.innerHTML = `<div class="tray-empty">Empty tray~</div>`;
+        document.getElementById('tray-total').textContent = '0.0';
+        updateMoodBar();
+        return;
+      }
+
+      box.innerHTML = tray.map((entry, idx) => {
+        const item = ITEMS.find(i => i.id === entry.id);
+        return `
+          <div class="tray-row">
+            <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+              <img class="tray-mini-img" src="${item.img}" alt="${item.name}">
+              <div style="min-width:0;">
+                <div style="font-size:0.84rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.name}</div>
+                <div class="pixel" style="font-size:0.72rem; color:var(--brown-light);">${item.price.toFixed(1)}C</div>
+                ${entry.tag ? `<span class="tray-tag">${escapeHtml(entry.tag)}</span>` : ''}
+              </div>
+            </div>
+            <button class="qty-btn" onclick="removeTrayIndex(${idx})">×</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('tray-total').textContent = total.toFixed(1);
+      updateMoodBar();
+    }
+
+    function openBrokeReceipt(attemptedItemName) {
+      const stamp = new Date().toLocaleString();
+      const lines = tray.map(e => ITEMS.find(i => i.id === e.id).name);
+      const listDisplay = lines.length ? lines.join(', ') : 'nothing yet';
+
+      document.getElementById('broke-items').innerHTML = `
+        <div><strong>Tried to grab:</strong> ${escapeHtml(attemptedItemName)}</div>
+        <div><strong>On tray:</strong> ${escapeHtml(listDisplay)}</div>
+      `;
+      document.getElementById('broke-note').textContent =
+        "caught red-handed!! out of coins—don't try to dash out the door with an unpaid tray!!";
+
+      pendingBrokeText = [
+        '=== COZY CAFE UNPAID TAB ===',
+        stamp,
+        `Tried to grab: ${attemptedItemName}`,
+        `Tray items: ${listDisplay}`,
+        "Note: caught red-handed!! out of coins—don't dash with an unpaid tray!!",
+        'crafted by zxo'
+      ].join('\n');
+
+      document.getElementById('broke-modal').classList.add('open');
+    }
+
+    function downloadBrokeReceipt() {
+      if (!pendingBrokeText) return;
+      const blob = new Blob([pendingBrokeText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cozy-cafe-unpaid-tab.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAfterBroke() {
+      document.getElementById('broke-modal').classList.remove('open');
+      tray = [];
+      moodStep = 0;
+      wrongCravingHint = '';
+      renderTray();
+    }
+
+    function handleMainAction() {
+      if (mode === 'customer') {
+        if (!tray.length) return;
+        if (getTrayTotal() > BUDGET_LIMIT + 0.0001) {
+          openBrokeReceipt('checkout total');
+          return;
+        }
+        runCustomerPrep();
+      } else {
+        serveBaristaOrder();
+      }
+    }
+
+    function runCustomerPrep() {
+      const modal = document.getElementById('prep-modal');
+      const bar = document.getElementById('prep-bar');
+      bar.style.width = '0%';
+      modal.classList.add('open');
+
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct += 25;
+        bar.style.width = `${pct}%`;
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(() => {
+            modal.classList.remove('open');
+            showCustomerReceipt();
+          }, 220);
+        }
+      }, 220);
+    }
+
+    function getCustomerNote() {
+      let food = 0;
+      let drinks = 0;
+      for (const entry of tray) {
+        const item = ITEMS.find(i => i.id === entry.id);
+        if (!item) continue;
+        if (item.cat === 'drinks') drinks += 1;
+        else food += 1;
+      }
+      if (drinks >= 3 && drinks > food) return 'thirsty today??';
+      if (food >= 3 && food >= drinks) return "hungry aren't you??";
+      return 'cozy order ready~';
+    }
+
+    function showCustomerReceipt() {
+      let total = 0;
+      const rows = [];
+      const txtLines = [];
+
+      for (const entry of tray) {
+        const item = ITEMS.find(i => i.id === entry.id);
+        total += item.price;
+        const tagLabel = entry.tag ? ` [${entry.tag}]` : '';
+        rows.push(`<div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+          <span>${item.name}${escapeHtml(tagLabel)}</span>
+          <span class="pixel">${item.price.toFixed(2)}C</span>
+        </div>`);
+        txtLines.push(`${item.name}${tagLabel} - ${item.price.toFixed(2)}C`);
+      }
+
+      const note = getCustomerNote();
+      const stamp = new Date().toLocaleString();
+
+      document.getElementById('receipt-title').textContent = 'CUSTOMER RECEIPT';
+      document.getElementById('receipt-meta').textContent = stamp;
+      document.getElementById('receipt-body').innerHTML = rows.join('') +
+        `<div style="display:flex; justify-content:space-between; font-weight:700; border-top:2px dashed var(--brown-light); padding-top:7px; margin-top:7px;">
+          <span>Total</span>
+          <span class="pixel">${total.toFixed(2)}C</span>
+        </div>`;
+      document.getElementById('receipt-note').textContent = note;
+      document.getElementById('entry-name').placeholder = 'your customer name...';
+      document.getElementById('entry-text').placeholder = 'leave a note for the cafe...';
+      setStars(5);
+
+      pendingReceiptText = [
+        '=== COZY CAFE ===',
+        stamp,
+        ...txtLines,
+        `Total: ${total.toFixed(2)}C`,
+        `Note: ${note}`,
+        'crafted by zxo'
+      ].join('\n');
+
+      document.getElementById('receipt-modal').classList.add('open');
+    }
+
+    function serveBaristaOrder() {
+      const target = BARISTA_SHIFT_ORDERS[shiftIndex];
+      const counts = {};
+      for (const entry of tray) {
+        counts[entry.id] = (counts[entry.id] || 0) + 1;
+      }
+
+      const matches =
+        target.items.every(req => counts[req.id] === req.qty) &&
+        Object.keys(counts).length === target.items.length;
+
+      if (!matches) {
+        document.getElementById('ticket-hint').textContent = 'check item counts in tray!';
+        return;
+      }
+
+      completedOrders.push({
+        num: shiftIndex + 1,
+        from: target.from,
+        items: target.items.map(req => `${ITEMS.find(i => i.id === req.id).name} x${req.qty}`).join(', ')
+      });
+
+      tray = [];
+      renderTray();
+      shiftIndex++;
+
+      if (shiftIndex < BARISTA_SHIFT_ORDERS.length) {
+        renderTicket();
+      } else {
+        showBaristaShiftSummary();
+      }
+    }
+
+    function showBaristaShiftSummary() {
+      const stamp = new Date().toLocaleString();
+      document.getElementById('receipt-title').textContent = 'SHIFT COMPLETE';
+      document.getElementById('receipt-meta').textContent = stamp;
+      document.getElementById('receipt-body').innerHTML = completedOrders.map(o =>
+        `<div style="margin-bottom:6px;"><strong>#${o.num} (${o.from}):</strong> ${o.items}</div>`
+      ).join('');
+      document.getElementById('receipt-note').textContent = '4 of 4 orders served cleanly!';
+      document.getElementById('entry-name').placeholder = 'your barista name...';
+      document.getElementById('entry-text').placeholder = 'write a shift note on the work clipboard...';
+      setStars(5);
+
+      pendingReceiptText = [
+        '=== COZY CAFE BARISTA SHIFT ===',
+        stamp,
+        ...completedOrders.map(o => `#${o.num} (${o.from}): ${o.items}`),
+        'Status: 4/4 Orders Served',
+        'made by zxo'
+      ].join('\n');
+
+      document.getElementById('receipt-modal').classList.add('open');
+    }
+
+    function setStars(val) {
+      stars = val;
+      document.querySelectorAll('.star-btn').forEach(b => {
+        b.classList.toggle('picked', Number(b.dataset.stars) <= val);
+      });
+      document.getElementById('star-count-label').textContent = `${val}/5`;
+    }
+
+    function downloadCurrentReceipt() {
+      if (!pendingReceiptText) return;
+      const blob = new Blob([pendingReceiptText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = mode === 'customer' ? 'cozy-cafe-receipt.txt' : 'cozy-cafe-shift.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function submitToClipboard() {
+      const nameInput = document.getElementById('entry-name').value.trim() || (mode === 'customer' ? 'guest' : 'barista');
+      const textInput = document.getElementById('entry-text').value.trim();
+
+      if (textInput) {
+        const list = loadClipboard();
+        list.unshift({ name: nameInput, stars, text: textInput });
+        saveClipboard(list);
+      }
+
+      document.getElementById('entry-name').value = '';
+      document.getElementById('entry-text').value = '';
+      document.getElementById('receipt-modal').classList.remove('open');
+
+      if (mode === 'customer') {
+        tray = [];
+        moodStep = 0;
+        wrongCravingHint = '';
+        renderTray();
+      } else {
+        shiftIndex = 0;
+        completedOrders = [];
+        renderTicket();
+      }
+    }
+
+    function openClipboard() {
+      const list = loadClipboard();
+      document.getElementById('clipboard-feed').innerHTML = list.map(entry => {
+        const starStr = '★'.repeat(entry.stars || 5);
+        return `<div class="clip-note">
+          <div style="font-weight: 700; margin-bottom: 3px;">${escapeHtml(entry.name)} ${starStr}</div>
+          <div style="color: var(--brown-light);">"${escapeHtml(entry.text)}"</div>
+        </div>`;
+      }).join('');
+      document.getElementById('clipboard-modal').classList.add('open');
+    }
+
+    function closeClipboard() {
+      document.getElementById('clipboard-modal').classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
