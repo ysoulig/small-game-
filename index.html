@@ -9,17 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #fdf7ef;
-      --dot: #ead9c5;
-      --cream: #fffaf2;
-      --tan: #f6e7d4;
-      --pink: #f8b4c4;
-      --pink-soft: #ffe2ea;
-      --blue: #dff0ff;
-      --mint: #dff6e8;
-      --brown: #5a3c2e;
-      --brown-light: #8a6452;
-      --gold: #ffd166;
+      --bg-cream: #f8f1e7;
+      --dot: #e4d3be;
+      --cream: #fffaf3;
+      --tan: #efe0cc;
+      --latte: #dcc1a6;
+      --maroon-soft: #b56d76;
+      --maroon-wash: #f3dfe2;
+      --blue: #dcebf7;
+      --mint: #dceee2;
+      --brown: #4d3227;
+      --brown-light: #7c5848;
     }
 
     * {
@@ -60,11 +60,12 @@
 
     .entry-badge {
       display: inline-block;
-      background: var(--pink-soft);
+      background: var(--maroon-wash);
       border: 2px solid var(--brown);
       border-radius: 999px;
       padding: 4px 12px;
       font-size: 0.78rem;
+      color: var(--brown);
       margin-bottom: 10px;
       animation: floatGentle 2.6s ease-in-out infinite;
     }
@@ -81,9 +82,9 @@
       margin-bottom: 20px;
     }
 
-    .btn-pink {
-      background: var(--pink);
-      color: var(--brown);
+    .btn-accent {
+      background: var(--maroon-soft);
+      color: #fffaf3;
       border: 2.5px solid var(--brown);
       border-radius: 999px;
       padding: 11px 28px;
@@ -95,17 +96,17 @@
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
     }
 
-    .btn-pink:hover {
+    .btn-accent:hover {
       transform: translateY(-3px) scale(1.03);
-      background: #ffa1b8;
+      background: #9f5962;
     }
 
-    .btn-pink:active {
+    .btn-accent:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 var(--brown);
     }
 
-    /* Main Shop Layout — sizes naturally to content, no extra empty stretch */
+    /* Main Shop Layout */
     #shop-view {
       display: none;
       width: 100%;
@@ -120,7 +121,7 @@
       align-items: start;
     }
 
-    /* Left Nav + Tiny Cat */
+    /* Left Nav + Small Cat */
     .left-stack {
       display: flex;
       flex-direction: column;
@@ -154,11 +155,12 @@
 
     .tab-btn:hover {
       transform: translateX(4px);
-      background: var(--pink-soft);
+      background: var(--maroon-wash);
     }
 
     .tab-btn.active {
-      background: var(--pink);
+      background: var(--maroon-soft);
+      color: #fffaf3;
       box-shadow: 0 2px 0 var(--brown);
       transform: translateX(2px);
     }
@@ -216,7 +218,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 460px;
+      max-height: 470px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -230,17 +232,16 @@
       align-items: center;
       gap: 12px;
       cursor: pointer;
-      position: relative;
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
     }
 
     .treat-card:nth-child(even) {
-      background: var(--pink-soft);
+      background: var(--maroon-wash);
     }
 
     .treat-card:hover {
       transform: translateY(-3px) scale(1.01);
-      background: #fff3d6;
+      background: var(--latte);
     }
 
     .treat-card:hover .treat-img {
@@ -288,12 +289,6 @@
       flex-shrink: 0;
     }
 
-    .sparkle-dot {
-      color: #e69b00;
-      font-size: 0.95rem;
-      animation: twinkle 1.5s infinite ease-in-out;
-    }
-
     /* Right Tray Column */
     .tray-box {
       background: var(--blue);
@@ -314,7 +309,7 @@
     }
 
     .tray-empty {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.7);
       border: 2px dashed var(--brown-light);
       border-radius: 14px;
       padding: 18px 10px;
@@ -375,7 +370,7 @@
       height: 24px;
       border-radius: 7px;
       border: 2px solid var(--brown);
-      background: var(--pink-soft);
+      background: var(--maroon-wash);
       color: var(--brown);
       font-weight: 700;
       cursor: pointer;
@@ -383,7 +378,8 @@
     }
 
     .qty-btn:hover {
-      background: var(--pink);
+      background: var(--maroon-soft);
+      color: #fffaf3;
       transform: scale(1.08);
     }
 
@@ -409,7 +405,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(90, 60, 46, 0.42);
+      background: rgba(77, 50, 39, 0.42);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -448,7 +444,7 @@
     }
 
     .receipt-note {
-      background: var(--pink-soft);
+      background: var(--maroon-wash);
       border: 2px solid var(--brown);
       border-radius: 12px;
       padding: 9px 12px;
@@ -477,7 +473,7 @@
     }
 
     .btn-soft:hover {
-      background: var(--pink-soft);
+      background: var(--latte);
     }
 
     @keyframes popIn {
@@ -497,10 +493,6 @@
       30% { transform: rotate(-6deg) scale(1.06); }
       70% { transform: rotate(6deg) scale(1.06); }
     }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.35; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
 
     @media (max-width: 820px) {
       .shop-grid {
@@ -519,7 +511,7 @@
     <div class="entry-badge">☕ warm treats &amp; cozy vibes</div>
     <h1 class="entry-title">Cozy Cafe</h1>
     <p class="entry-copy">pick your pastries, sweets, and drinks to build a cute receipt~</p>
-    <button class="btn-pink" onclick="openShop()">Enter Shop</button>
+    <button class="btn-accent" onclick="openShop()">Enter Shop</button>
     <div class="footer-credit">template made by zxo</div>
   </section>
 
@@ -529,8 +521,7 @@
       <!-- Left Category Tabs + Small Cat -->
       <aside class="left-stack">
         <div class="nav-card">
-          <button class="tab-btn active" data-tab="specials">✦ Specials</button>
-          <button class="tab-btn" data-tab="pastries">Pastries</button>
+          <button class="tab-btn active" data-tab="pastries">Pastries</button>
           <button class="tab-btn" data-tab="desserts">Desserts</button>
           <button class="tab-btn" data-tab="drinks">Drinks</button>
         </div>
@@ -544,7 +535,7 @@
       <!-- Center Menu -->
       <section class="menu-box">
         <div class="box-heading">
-          <span id="menu-title">Today's Specials</span>
+          <span id="menu-title">Pastries</span>
           <span style="font-size: 0.78rem; color: var(--brown-light);">click to add</span>
         </div>
         <div class="menu-list" id="menu-list"></div>
@@ -563,7 +554,7 @@
           <span>Total</span>
           <span class="pixel"><span id="tray-total">0.0</span>C</span>
         </div>
-        <button class="btn-pink" style="width: 100%;" onclick="checkout()">Order Now</button>
+        <button class="btn-accent" style="width: 100%;" onclick="checkout()">Order Now</button>
       </aside>
     </div>
 
@@ -589,46 +580,33 @@
 
       <div class="receipt-actions">
         <button class="btn-soft" onclick="downloadReceipt()">Download .txt</button>
-        <button class="btn-pink" style="padding: 9px 16px; font-size: 0.9rem;" onclick="finishOrder()">Done</button>
+        <button class="btn-accent" style="padding: 9px 16px; font-size: 0.9rem;" onclick="finishOrder()">Done</button>
       </div>
     </div>
   </div>
 
   <script>
     const ITEMS = [
-      // Pastries
-      { id: 'croissant', name: 'Croissant', cat: 'pastries', price: 3.8, desc: 'flaky golden layers with a soft butter center', img: 'image/Untitled167_20261129100504.png' },
-      { id: 'cinnamon-roll', name: 'Cinnamon Roll', cat: 'pastries', price: 4.2, desc: 'warm spiced swirl topped with sweet icing', img: 'image/Untitled167_20261129100459.png' },
-      { id: 'steamed-bun', name: 'Steamed Bun', cat: 'pastries', price: 3.5, desc: 'pillowy soft bun with a cozy little smile', img: 'image/Untitled167_20261129100455.png' },
-      { id: 'danish', name: 'Fruit Danish', cat: 'pastries', price: 4.5, desc: 'crisp pastry square filled with jammy berry', img: 'image/Untitled167_20261129100452.png' },
+      // Pastries (4)
+      { id: 'croissant', name: 'Croissant', cat: 'pastries', price: 3.8, desc: 'flaky golden layers with a soft butter center', img: 'image/Untitled167_20261129100323.png' },
+      { id: 'cinnamon-roll', name: 'Cinnamon Roll', cat: 'pastries', price: 4.2, desc: 'warm spiced swirl topped with sweet icing', img: 'image/Untitled167_20261129100328.png' },
+      { id: 'steamed-bun', name: 'Steamed Bun', cat: 'pastries', price: 3.5, desc: 'pillowy soft bun with a cozy little smile', img: 'image/Untitled167_20261129100332.png' },
+      { id: 'danish', name: 'Fruit Danish', cat: 'pastries', price: 4.5, desc: 'crisp pastry square filled with jammy berry', img: 'image/Untitled167_20261129100335.png' },
 
-      // Desserts
-      { id: 'macarons', name: 'Macarons', cat: 'desserts', price: 4.8, desc: 'crunchy shells with creamy pastel filling', img: 'image/Untitled167_20261129100422.png' },
-      { id: 'cheesecake', name: 'Cherry Cheesecake', cat: 'desserts', price: 6.2, desc: 'smooth cheesecake slice with a sweet cherry', img: 'image/Untitled167_20261129100419.png' },
-      { id: 'tiramisu', name: 'Tiramisu', cat: 'desserts', price: 5.8, desc: 'layered cream treat dusted with cocoa', img: 'image/Untitled167_20261129100415.png' },
-      { id: 'shortcake', name: 'Shortcake', cat: 'desserts', price: 6.5, desc: 'light sponge, whipped cream, and strawberries', img: 'image/Untitled167_20261129100407.png' },
+      // Desserts (4)
+      { id: 'macarons', name: 'Macarons', cat: 'desserts', price: 4.8, desc: 'crunchy shells with creamy pastel filling', img: 'image/Untitled167_20261129100407.png' },
+      { id: 'cheesecake', name: 'Cherry Cheesecake', cat: 'desserts', price: 6.2, desc: 'smooth cheesecake slice with a sweet cherry', img: 'image/Untitled167_20261129100415.png' },
+      { id: 'tiramisu', name: 'Tiramisu', cat: 'desserts', price: 5.8, desc: 'layered cream treat dusted with cocoa', img: 'image/Untitled167_20261129100419.png' },
+      { id: 'shortcake', name: 'Shortcake', cat: 'desserts', price: 6.5, desc: 'light sponge, whipped cream, and strawberries', img: 'image/Untitled167_20261129100422.png' },
 
-      // Drinks
-      { id: 'matcha', name: 'Matcha Latte', cat: 'drinks', price: 5.8, desc: 'earthy green tea mixed with sweet milk', img: 'image/Untitled167_20261129100335.png' },
-      { id: 'milk-tea', name: 'Milk Tea', cat: 'drinks', price: 5.0, desc: 'creamy milk tea with chewy boba pearls', img: 'image/Untitled167_20261129100332.png' },
-      { id: 'hot-cocoa', name: 'Hot Cocoa', cat: 'drinks', price: 4.4, desc: 'warm chocolate drink topped with a marshmallow', img: 'image/Untitled167_20261129100328.png' },
-      { id: 'iced-coffee', name: 'Iced Coffee', cat: 'drinks', price: 4.5, desc: 'cold coffee swirled with chilled cream', img: 'image/Untitled167_20261129100323.png' }
+      // Drinks (4)
+      { id: 'matcha', name: 'Matcha Latte', cat: 'drinks', price: 5.8, desc: 'earthy green tea mixed with sweet milk', img: 'image/Untitled167_20261129100452.png' },
+      { id: 'boba', name: 'Milk Tea', cat: 'drinks', price: 5.0, desc: 'creamy milk tea with chewy boba pearls', img: 'image/Untitled167_20261129100455.png' },
+      { id: 'hot-cocoa', name: 'Hot Cocoa', cat: 'drinks', price: 4.4, desc: 'warm chocolate drink topped with a marshmallow', img: 'image/Untitled167_20261129100459.png' },
+      { id: 'iced-coffee', name: 'Iced Coffee', cat: 'drinks', price: 4.5, desc: 'cold coffee swirled with chilled cream', img: 'image/Untitled167_20261129100504.png' }
     ];
 
-    function getDailySpecials() {
-      const day = Math.floor(Date.now() / 86400000);
-      const p = ITEMS.filter(i => i.cat === 'pastries');
-      const d = ITEMS.filter(i => i.cat === 'desserts');
-      const r = ITEMS.filter(i => i.cat === 'drinks');
-      return [
-        p[day % p.length].id,
-        d[(day + 1) % d.length].id,
-        r[(day + 2) % r.length].id
-      ];
-    }
-
-    const SPECIAL_IDS = getDailySpecials();
-    let currentTab = 'specials';
+    let currentTab = 'pastries';
     let cart = {};
     let lastReceiptText = '';
 
@@ -651,10 +629,9 @@
         currentTab = btn.dataset.tab;
 
         const titles = {
-          specials: "Today's Specials",
-          pastries: "Pastries",
-          desserts: "Desserts",
-          drinks: "Drinks"
+          pastries: 'Pastries',
+          desserts: 'Desserts',
+          drinks: 'Drinks'
         };
         document.getElementById('menu-title').textContent = titles[currentTab];
         renderMenu();
@@ -663,26 +640,20 @@
 
     function renderMenu() {
       const list = document.getElementById('menu-list');
-      const visible = currentTab === 'specials'
-        ? ITEMS.filter(i => SPECIAL_IDS.includes(i.id))
-        : ITEMS.filter(i => i.cat === currentTab && !SPECIAL_IDS.includes(i.id));
+      const visible = ITEMS.filter(i => i.cat === currentTab);
 
-      list.innerHTML = visible.map(item => {
-        const isSpecial = SPECIAL_IDS.includes(item.id);
-        return `
-          <div class="treat-card" onclick="addToCart('${item.id}')">
-            <img class="treat-img" src="${item.img}" alt="${item.name}">
-            <div class="treat-body">
-              <div class="treat-top">
-                <span class="treat-name">${item.name}</span>
-                ${isSpecial ? `<span class="sparkle-dot">✦</span>` : ''}
-                <span class="price-tag pixel">${item.price.toFixed(1)}C</span>
-              </div>
-              <div class="treat-desc">${item.desc}</div>
+      list.innerHTML = visible.map(item => `
+        <div class="treat-card" onclick="addToCart('${item.id}')">
+          <img class="treat-img" src="${item.img}" alt="${item.name}">
+          <div class="treat-body">
+            <div class="treat-top">
+              <span class="treat-name">${item.name}</span>
+              <span class="price-tag pixel">${item.price.toFixed(1)}C</span>
             </div>
+            <div class="treat-desc">${item.desc}</div>
           </div>
-        `;
-      }).join('');
+        </div>
+      `).join('');
     }
 
     function addToCart(id) {
